@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F6FA" />
+      <stop offset="100%" stop-color="#E8EAF6" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="700" fill="url(#bg)" />
+
+  <rect x="24" y="24" width="952" height="652" fill="none" stroke="#3949AB" stroke-width="6" />
+  <rect x="40" y="40" width="920" height="620" fill="none" stroke="#9FA8DA" stroke-width="2" />
+
+  <text x="500" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#1A237E" font-weight="bold">
+    Certificate of {{CERTIFICATE_TYPE}}
+  </text>
+
+  <text x="500" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#616161" letter-spacing="3">
+    THIS CERTIFICATE IS PROUDLY PRESENTED TO
+  </text>
+
+  <text x="500" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#212121" font-weight="bold">
+    {{NAME}}
+  </text>
+
+  <line x1="300" y1="300" x2="700" y2="300" stroke="#3949AB" stroke-width="2" />
+
+  <text x="500" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#424242">
+    of {{COLLEGE}}, {{DEPARTMENT}} Department
+  </text>
+
+  <text x="500" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#424242">
+    for achieving {{RANK}} place in {{EVENT}}
+  </text>
+
+  <text x="500" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#757575">
+    Certificate ID: {{ID}}  |  Email: {{EMAIL}}
+  </text>
+
+  <text x="180" y="600" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#424242">
+    Date: {{DATE}}
+  </text>
+
+  <text x="820" y="600" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#424242">
+    Authorized Signature
+  </text>
+  <line x1="740" y1="580" x2="900" y2="580" stroke="#9E9E9E" stroke-width="1" />
+
+</svg>

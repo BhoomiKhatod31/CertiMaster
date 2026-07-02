@@ -1,0 +1,102 @@
+/*
+ * app.css
+ * Base structural styles shared by every theme (light/dark/system).
+ * Theme-specific color palettes live in light-theme.css / dark-theme.css
+ * and are layered on top of this stylesheet.
+ */
+
+.root-pane {
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 8;
+}
+
+/* ---------- Navigation panel ---------- */
+.nav-panel {
+    -fx-min-width: 200px;
+    -fx-pref-width: 220px;
+    -fx-spacing: 6px;
+}
+
+.nav-header {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 4;
+    -fx-opacity: 0.7;
+}
+
+.nav-button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-pref-width: 196px;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.nav-button:selected {
+    -fx-font-weight: bold;
+}
+
+/* ---------- Content area ---------- */
+.content-area {
+    -fx-spacing: 10px;
+    -fx-padding: 40px;
+}
+
+.welcome-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.welcome-subtitle {
+    -fx-font-size: 13px;
+    -fx-max-width: 480px;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+/* ---------- Status bar ---------- */
+.status-bar {
+    -fx-border-width: 1 0 0 0;
+    -fx-spacing: 12px;
+}
+
+/* ---------- Generic panes ---------- */
+.about-pane, .settings-pane, .history-pane, .preview-pane {
+    -fx-spacing: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.primary-button {
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.secondary-button {
+    -fx-padding: 8 20 8 20;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+/* ---------- Drag and drop ---------- */
+.drop-target {
+    -fx-border-style: dashed;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.drop-target-active {
+    -fx-border-style: solid;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}

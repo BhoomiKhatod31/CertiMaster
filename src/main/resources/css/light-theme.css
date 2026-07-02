@@ -1,0 +1,100 @@
+/*
+ * light-theme.css
+ * Material-Design-inspired light color palette.
+ */
+
+.root-pane {
+    -fx-background-color: #F5F6FA;
+}
+
+.menu-bar {
+    -fx-background-color: #FFFFFF;
+}
+
+.tool-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.toolbar-title {
+    -fx-text-fill: #1A237E;
+}
+
+.nav-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 1 0 0;
+}
+
+.nav-header {
+    -fx-text-fill: #616161;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #424242;
+}
+
+.nav-button:hover {
+    -fx-background-color: #EEF1FB;
+}
+
+.nav-button:selected {
+    -fx-background-color: #E3E7FB;
+    -fx-text-fill: #3949AB;
+}
+
+.content-area {
+    -fx-background-color: #F5F6FA;
+}
+
+.welcome-title {
+    -fx-text-fill: #1A237E;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #616161;
+}
+
+.status-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+}
+
+.status-bar .label {
+    -fx-text-fill: #616161;
+    -fx-font-size: 12px;
+}
+
+.primary-button {
+    -fx-background-color: #3949AB;
+    -fx-text-fill: white;
+}
+
+.primary-button:hover {
+    -fx-background-color: #303F9F;
+}
+
+.secondary-button {
+    -fx-background-color: #E0E0E0;
+    -fx-text-fill: #424242;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #D5D5D5;
+}
+
+.drop-target {
+    -fx-border-color: #9FA8DA;
+    -fx-background-color: #FAFBFF;
+}
+
+.drop-target-active {
+    -fx-border-color: #3949AB;
+    -fx-background-color: #EEF1FB;
+}
+
+.table-view {
+    -fx-background-color: #FFFFFF;
+}

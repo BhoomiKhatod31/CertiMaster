@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" styleClass="root-pane" stylesheets="@../css/app.css"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.certimaster.controller.DashboardController">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Upload SVG Template..." onAction="#onUploadTemplate" />
+                    <MenuItem text="Import CSV..." onAction="#onImportCsv" />
+                    <SeparatorMenuItem />
+                    <MenuItem text="Export Statistics CSV..." onAction="#onExportStatistics" />
+                    <SeparatorMenuItem />
+                    <MenuItem text="Settings..." onAction="#onOpenSettings" />
+                    <SeparatorMenuItem />
+                    <MenuItem text="Exit" onAction="#onExit" />
+                </Menu>
+                <Menu text="View">
+                    <MenuItem text="Generation History..." onAction="#onViewHistory" />
+                    <MenuItem text="Toggle Dark / Light Theme" onAction="#onToggleTheme" />
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About CertiMaster" onAction="#onAbout" />
+                </Menu>
+            </MenuBar>
+
+            <ToolBar>
+                <Button text="Upload SVG Template" onAction="#onUploadTemplate" />
+                <Button text="Import CSV" onAction="#onImportCsv" />
+                <Separator />
+                <Label text="Search:" />
+                <TextField fx:id="searchField" promptText="Search by name, ID, college, event..." prefWidth="240.0" onKeyReleased="#onSearchKeyReleased" />
+                <Separator />
+                <Label fx:id="templateStatusLabel" text="No template loaded" />
+                <Separator />
+                <Label fx:id="csvStatusLabel" text="No CSV loaded" />
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.42, 0.72">
+
+            <!-- ===================== Recipients table ===================== -->
+            <VBox styleClass="content-area" spacing="6.0">
+                <padding>
+                    <Insets top="8" right="8" bottom="8" left="8" />
+                </padding>
+                <Label text="Recipients" styleClass="nav-header" />
+                <TableView fx:id="recipientTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="120.0" />
+                        <TableColumn fx:id="colCollege" text="College" prefWidth="120.0" />
+                        <TableColumn fx:id="colRank" text="Rank" prefWidth="70.0" />
+                        <TableColumn fx:id="colDepartment" text="Department" prefWidth="110.0" />
+                        <TableColumn fx:id="colEvent" text="Event" prefWidth="110.0" />
+                        <TableColumn fx:id="colCertType" text="Certificate Type" prefWidth="120.0" />
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="90.0" />
+                        <TableColumn fx:id="colId" text="Unique ID" prefWidth="90.0" />
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="160.0" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- ===================== Live preview ===================== -->
+            <VBox styleClass="content-area" spacing="6.0" alignment="TOP_CENTER">
+                <padding>
+                    <Insets top="8" right="8" bottom="8" left="8" />
+                </padding>
+                <Label text="Certificate Preview" styleClass="nav-header" />
+                <HBox spacing="6.0" alignment="CENTER_LEFT">
+                    <Button fx:id="prevButton" text="◀ Previous" onAction="#onPreviousRecipient" />
+                    <Button fx:id="nextButton" text="Next ▶" onAction="#onNextRecipient" />
+                    <Separator />
+                    <Button fx:id="zoomOutButton" text="Zoom -" onAction="#onZoomOut" />
+                    <Button fx:id="zoomInButton" text="Zoom +" onAction="#onZoomIn" />
+                    <Button fx:id="fitButton" text="Fit Screen" onAction="#onFitScreen" />
+                </HBox>
+                <ScrollPane fx:id="previewScrollPane" VBox.vgrow="ALWAYS" fitToWidth="false" fitToHeight="false" pannable="true">
+                    <ImageView fx:id="previewImageView" preserveRatio="true" />
+                </ScrollPane>
+            </VBox>
+
+            <!-- ===================== Generation options ===================== -->
+            <VBox styleClass="content-area" spacing="10.0">
+                <padding>
+                    <Insets top="8" right="8" bottom="8" left="8" />
+                </padding>
+                <Label text="Generation Options" styleClass="nav-header" />
+
+                <Label text="Output Format" />
+                <ComboBox fx:id="formatComboBox" maxWidth="Infinity" />
+
+                <Label text="Output Folder" />
+                <HBox spacing="6.0">
+                    <TextField fx:id="outputFolderField" HBox.hgrow="ALWAYS" />
+                    <Button text="Browse..." onAction="#onBrowseOutputFolder" />
+                </HBox>
+
+                <Separator />
+
+                <CheckBox fx:id="qrCheckBox" text="Include QR Code (recipient + verification URL)" />
+                <HBox spacing="6.0" alignment="CENTER_LEFT">
+                    <Label text="Verification URL Base:" />
+                    <TextField fx:id="qrUrlField" HBox.hgrow="ALWAYS" />
+                </HBox>
+                <HBox spacing="6.0" alignment="CENTER_LEFT">
+                    <Label text="QR Size (px):" />
+                    <Spinner fx:id="qrSizeSpinner" editable="true" prefWidth="90.0" />
+                </HBox>
+
+                <Separator />
+
+                <CheckBox fx:id="signatureCheckBox" text="Include Digital Signature" />
+                <HBox spacing="6.0">
+                    <TextField fx:id="signaturePathField" editable="false" HBox.hgrow="ALWAYS" promptText="No signature image selected" />
+                    <Button text="Browse..." onAction="#onBrowseSignature" />
+                </HBox>
+                <Label text="Signature Opacity" />
+                <Slider fx:id="signatureOpacitySlider" min="0.0" max="1.0" value="1.0" showTickLabels="true" majorTickUnit="0.5" />
+
+                <Separator />
+
+                <CheckBox fx:id="watermarkCheckBox" text="Include Watermark" />
+                <TextField fx:id="watermarkTextField" promptText="Watermark text" />
+                <Label text="Watermark Opacity" />
+                <Slider fx:id="watermarkOpacitySlider" min="0.0" max="1.0" value="0.15" showTickLabels="true" majorTickUnit="0.5" />
+
+                <Separator />
+
+                <HBox spacing="6.0">
+                    <Button fx:id="generateSelectedButton" text="Generate Selected" onAction="#onGenerateSelected" styleClass="primary-button" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                </HBox>
+                <HBox spacing="6.0">
+                    <Button fx:id="generateAllButton" text="Generate All" onAction="#onGenerateAll" styleClass="primary-button" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                    <Button fx:id="cancelButton" text="Cancel" onAction="#onCancelGeneration" styleClass="secondary-button" disable="true" />
+                </HBox>
+
+                <ProgressBar fx:id="progressBar" progress="0.0" maxWidth="Infinity" />
+                <Label fx:id="progressLabel" text="" wrapText="true" />
+
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="6" right="12" bottom="6" left="12" />
+            </padding>
+            <Label fx:id="statusLabel" text="Ready." />
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,100 @@
+/*
+ * dark-theme.css
+ * Material-Design-inspired dark color palette.
+ */
+
+.root-pane {
+    -fx-background-color: #1E1E2E;
+}
+
+.menu-bar {
+    -fx-background-color: #262636;
+}
+
+.tool-bar {
+    -fx-background-color: #262636;
+    -fx-border-color: #33334A;
+    -fx-border-width: 0 0 1 0;
+}
+
+.toolbar-title {
+    -fx-text-fill: #C5CAE9;
+}
+
+.nav-panel {
+    -fx-background-color: #262636;
+    -fx-border-color: #33334A;
+    -fx-border-width: 0 1 0 0;
+}
+
+.nav-header {
+    -fx-text-fill: #9FA8C0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #E0E0F0;
+}
+
+.nav-button:hover {
+    -fx-background-color: #33334A;
+}
+
+.nav-button:selected {
+    -fx-background-color: #3949AB;
+    -fx-text-fill: white;
+}
+
+.content-area {
+    -fx-background-color: #1E1E2E;
+}
+
+.welcome-title {
+    -fx-text-fill: #C5CAE9;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #9FA8C0;
+}
+
+.status-bar {
+    -fx-background-color: #262636;
+    -fx-border-color: #33334A;
+}
+
+.status-bar .label {
+    -fx-text-fill: #9FA8C0;
+    -fx-font-size: 12px;
+}
+
+.primary-button {
+    -fx-background-color: #5C6BC0;
+    -fx-text-fill: white;
+}
+
+.primary-button:hover {
+    -fx-background-color: #7986CB;
+}
+
+.secondary-button {
+    -fx-background-color: #33334A;
+    -fx-text-fill: #E0E0F0;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #40405C;
+}
+
+.drop-target {
+    -fx-border-color: #5C6BC0;
+    -fx-background-color: #262636;
+}
+
+.drop-target-active {
+    -fx-border-color: #7986CB;
+    -fx-background-color: #2C2C42;
+}
+
+.table-view {
+    -fx-background-color: #262636;
+}

@@ -1,0 +1,10 @@
+target/
+logs/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+output/*
+!output/.gitkeep
