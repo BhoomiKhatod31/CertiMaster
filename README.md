@@ -95,4 +95,3 @@ java -jar target/CertiMaster.jar
 - Drag-and-drop for both SVG and CSV files
 - Light/Dark theme toggle, persisted to `config/settings.properties`
 - In-session generation history + "Export Statistics CSV"
-- Logging 
