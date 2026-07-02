@@ -95,16 +95,4 @@ java -jar target/CertiMaster.jar
 - Drag-and-drop for both SVG and CSV files
 - Light/Dark theme toggle, persisted to `config/settings.properties`
 - In-session generation history + "Export Statistics CSV"
-- Logging to console and `logs/certimaster.log`
-
-## Deferred (natural next steps, not included in this build)
-
-- Font family/size/color/bold/italic/underline customization of placeholder text
-- Drag-to-position placement for QR/signature/watermark (currently fixed corners/center)
-- Multi-page merged PDF export across a whole batch
-- Persisted generation history across restarts (currently in-memory per session)
-- Pagination, `TreeView`, undo/redo, keyboard shortcuts
-- Separate About/History/Settings screens (Settings is a modal dialog instead)
-- JUnit test suite
-
-Happy to build out any of these next — just say which.
+- Logging 
